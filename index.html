@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Dulaj Dawlagala — Senior Full-Stack Software Engineer</title>
+<meta name="description" content="Senior full-stack engineer — 11+ years split between keeping legacy systems alive and building event-driven SaaS from scratch." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F6F5F0; --surface:#ECEAE2; --ink:#14171C; --muted:#5A606B;
+    --line:rgba(20,23,28,.14); --line-strong:rgba(20,23,28,.34);
+    --accent:#0F5C4C; --accent-soft:rgba(15,92,76,.09);
+    --font-serif:"Fraunces",Georgia,serif; --font-sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,monospace; --radius:2px;
+    color-scheme: light;
+  }
+  [data-theme="dark"]{
+    --bg:#0F1215; --surface:#171B20; --ink:#F2F0EA; --muted:#9AA1AC;
+    --line:rgba(242,240,234,.13); --line-strong:rgba(242,240,234,.32);
+    --accent:#38B299; --accent-soft:rgba(56,178,153,.12);
+    color-scheme: dark;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth; font-size:16px; scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.65;
+    transition:background-color .25s ease,color .25s ease;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:50; background:var(--bg);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  @keyframes settleIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  .hero-enter{animation:settleIn .65s cubic-bezier(.22,1,.36,1) both;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;} .hero-enter{animation:none;}
+    *,*::before,*::after{transition-duration:.01ms !important;}
+  }
+
+  .workspace{display:grid; grid-template-columns:minmax(260px,320px) minmax(0,1fr); min-height:100vh;}
+  .rail{position:sticky; top:env(safe-area-inset-top,0px); height:calc(100vh - env(safe-area-inset-top,0px));
+    padding:2rem 1.6rem; border-right:1px solid var(--line); display:flex; flex-direction:column;
+    justify-content:space-between; gap:1.5rem; background:var(--bg); overflow-y:auto;}
+  .rail-top{display:flex; align-items:center; justify-content:space-between; gap:.75rem;}
+  .brand-name{font-family:var(--font-serif); font-size:1.25rem; font-weight:500; letter-spacing:-.02em; color:var(--ink); text-decoration:none;}
+  .theme-toggle{background:transparent; color:var(--ink); border:1px solid var(--line-strong); border-radius:var(--radius);
+    padding:.4rem .7rem; font-family:var(--font-mono); font-size:.75rem; cursor:pointer;}
+  .theme-toggle:hover{border-color:var(--accent); color:var(--accent);}
+
+  .photo-frame{width:100%; aspect-ratio:4/5; margin-top:1.25rem; border:1px solid var(--line-strong);
+    background:var(--surface); display:flex; align-items:center; justify-content:center; filter:grayscale(1) contrast(1.05);}
+  .photo-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-frame .photo-empty{font-family:var(--font-mono); font-size:.72rem; color:var(--muted); text-align:center; padding:1rem;}
+
+  .rail-summary{font-size:.88rem; color:var(--muted); margin:1rem 0 0;}
+  .rail-nav{display:flex; flex-direction:column; gap:.15rem;}
+  .rail-nav a{text-decoration:none; color:var(--muted); font-size:.86rem; padding:.38rem .55rem;
+    border-left:2px solid transparent; border-radius:0 var(--radius) var(--radius) 0;}
+  .rail-nav a:hover, .rail-nav a[aria-current="true"]{color:var(--ink); border-left-color:var(--accent); background:var(--accent-soft); font-weight:500;}
+
+  .colophon{border-top:1px solid var(--line); padding-top:.9rem; font-family:var(--font-mono); font-size:.7rem; color:var(--muted); line-height:1.6;}
+  .colophon em{font-style:italic; font-family:var(--font-serif); color:var(--muted);}
+
+  .stage{padding:clamp(2rem,5vw,4.25rem) clamp(1.4rem,5vw,4.25rem); max-width:1020px;}
+  section{padding-block:clamp(2.25rem,5vw,3.75rem); border-bottom:1px solid var(--line);}
+  section:first-of-type{padding-top:.5rem;}
+  section:last-of-type{border-bottom:none; padding-bottom:1rem;}
+  .section-heading{font-family:var(--font-serif); font-size:clamp(1.5rem,2.6vw,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.2; margin:0 0 1.4rem;}
+
+  .hero-kicker{font-family:var(--font-mono); font-size:.8rem; color:var(--accent); margin-bottom:1rem;}
+  .hero-title{font-family:var(--font-serif); font-size:clamp(2rem,4.2vw,3.3rem); font-weight:400; line-height:1.12; letter-spacing:-.025em; margin:0 0 1.4rem; max-width:20ch;}
+  .hero-title em{font-style:italic; color:var(--accent);}
+  .hero-lead{font-size:1.04rem; color:var(--muted); max-width:62ch; margin:0 0 1.75rem;}
+  .action-row{display:flex; flex-wrap:wrap; gap:.8rem;}
+  .btn-solid,.btn-ghost{display:inline-flex; align-items:center; padding:.68rem 1.1rem; border-radius:var(--radius); font-size:.88rem; font-weight:500; text-decoration:none; cursor:pointer;}
+  .btn-solid{background:var(--accent); color:#fff; border:1px solid var(--accent);}
+  .btn-solid:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  .about-copy p{margin:0 0 1.05rem; color:var(--muted); max-width:70ch;}
+  .about-copy p:first-child{color:var(--ink); font-size:1.01rem;}
+  .domain-text{font-size:.94rem; color:var(--muted); max-width:70ch; line-height:1.75;}
+  .domain-text strong{color:var(--ink); font-weight:600;}
+
+  .stack-ledger{border-top:1px solid var(--line-strong); margin-top:1.75rem;}
+  .stack-row{padding:.95rem 0; border-bottom:1px solid var(--line);}
+  .stack-head{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;}
+  .stack-domain{font-family:var(--font-mono); font-size:.76rem; color:var(--muted); min-width:120px;}
+  .stack-tools{font-size:.92rem; font-weight:500;}
+  .stack-note{display:block; font-size:.86rem; color:var(--muted); margin-top:.3rem; max-width:62ch; font-style:italic;}
+
+  .timeline{border-top:1px solid var(--line-strong);}
+  .t-item{display:grid; grid-template-columns:140px minmax(0,1fr); gap:1.4rem; padding:1.3rem 0; border-bottom:1px solid var(--line);}
+  .t-span{font-family:var(--font-mono); font-size:.78rem; color:var(--accent); padding-top:.15rem;}
+  .t-role{font-weight:600; font-size:.98rem; margin:0 0 .2rem;}
+  .t-context{font-size:.84rem; color:var(--muted); margin:0 0 .55rem;}
+  .t-desc{margin:0; color:var(--muted); font-size:.91rem; padding-left:1.1rem;}
+  .t-desc li{margin-bottom:.3rem;}
+
+  /* Deep dive: the one strong story gets room */
+  .deep-dive{margin-top:.5rem;}
+  .deep-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.4rem;}
+  .deep-title{font-family:var(--font-serif); font-size:1.7rem; font-weight:400; margin:0; max-width:24ch;}
+  .deep-stack{font-family:var(--font-mono); font-size:.76rem; color:var(--accent);}
+  .deep-copy p{color:var(--muted); font-size:.96rem; max-width:70ch; margin:0 0 1rem;}
+  .deep-copy strong{color:var(--ink); font-weight:600;}
+  .placeholder{color:var(--accent); font-family:var(--font-mono); font-size:.88em;}
+  .diagram-wrap{margin:1.75rem 0; border:1px solid var(--line); background:var(--surface); padding:1rem;}
+  .diagram-wrap svg{width:100%; height:auto; display:block;}
+  .diagram-caption{font-family:var(--font-mono); font-size:.72rem; color:var(--muted); margin-top:.6rem;}
+
+  /* secondary projects: tight, no boxes */
+  .also-shipped{margin-top:2.5rem; border-top:1px solid var(--line-strong); padding-top:1.25rem;}
+  .also-label{font-family:var(--font-mono); font-size:.76rem; color:var(--muted); margin-bottom:.9rem;}
+  .mini-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:baseline; padding:.75rem 0; border-bottom:1px solid var(--line);}
+  .mini-row:last-child{border-bottom:none;}
+  .mini-title{font-weight:600; font-size:.92rem;}
+  .mini-desc{color:var(--muted); font-size:.85rem; margin:.2rem 0 0; max-width:58ch;}
+  .mini-stack{font-family:var(--font-mono); font-size:.72rem; color:var(--accent); white-space:nowrap; text-align:right;}
+
+  /* legacy narrative */
+  .legacy-note{margin-top:1.5rem;}
+
+  .edu-list{border-top:1px solid var(--line-strong);}
+  .edu-row{display:grid; grid-template-columns:140px 1fr; gap:1.4rem; padding:1rem 0; border-bottom:1px solid var(--line);}
+  .edu-row:last-child{border-bottom:none;}
+  .edu-span{font-family:var(--font-mono); font-size:.78rem; color:var(--accent);}
+  .edu-name{font-weight:600; font-size:.94rem; margin:0 0 .15rem;}
+  .edu-inst{font-size:.84rem; color:var(--muted); margin:0;}
+  .pub-box{border-left:3px solid var(--accent); padding:.3rem 0 .3rem 1.05rem; margin-top:1.75rem;}
+  .pub-title{font-weight:600; font-size:.96rem; margin:0 0 .3rem;}
+  .pub-meta{font-size:.84rem; color:var(--muted); margin:0 0 .5rem;}
+  .pub-summary{font-size:.88rem; color:var(--muted); max-width:68ch; margin:0;}
+
+  .contact-box{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:2rem; align-items:start;}
+  .contact-lead{color:var(--muted); margin:0 0 1.1rem; max-width:50ch;}
+  .signature-line{margin-top:1.5rem; font-family:var(--font-serif); font-style:italic; font-size:1.2rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:1rem;}
+  .channel-list{display:grid; gap:.7rem; font-size:.9rem;}
+  .channel-item{display:flex; justify-content:space-between; align-items:center; padding:.72rem .85rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);}
+  .channel-label{font-family:var(--font-mono); font-size:.74rem; color:var(--muted);}
+  .channel-value{color:var(--ink); font-weight:500; text-decoration:none;}
+  .channel-value:hover{color:var(--accent);}
+  .copy-btn{background:transparent; border:1px solid var(--line-strong); border-radius:var(--radius); padding:.3rem .6rem; font-family:var(--font-mono); font-size:.72rem; color:var(--ink); cursor:pointer; margin-left:.6rem;}
+  .copy-btn:hover{border-color:var(--accent); color:var(--accent);}
+
+  .mobile-bar{display:none;}
+  @media (max-width:900px){
+    .workspace{grid-template-columns:1fr;} .rail{display:none;}
+    .mobile-bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.25rem; background:var(--bg); border-bottom:1px solid var(--line);}
+    .mobile-links{display:flex; gap:.9rem; overflow-x:auto; padding:.6rem 1.25rem; border-bottom:1px solid var(--line); background:var(--surface); font-size:.85rem;}
+    .mobile-links a{text-decoration:none; color:var(--muted); white-space:nowrap;}
+    .mobile-links a:hover,.mobile-links a:focus-visible{color:var(--accent);}
+    .contact-box,.t-item,.edu-row,.mini-row{grid-template-columns:1fr; gap:.4rem;}
+    .mini-stack{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="mobile-bar">
+  <a href="#top" class="brand-name">Dulaj</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">Dark</button>
+</div>
+<nav class="mobile-links" aria-label="Mobile sections">
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#education">Education</a><a href="#certifications">Certs</a><a href="#contact">Contact</a>
+</nav>
+
+<div class="workspace" id="top">
+  <aside class="rail" aria-label="Profile and navigation">
+    <div>
+      <div class="rail-top">
+        <a href="#top" class="brand-name">Dulaj</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">Dark</button>
+      </div>
+      <div class="photo-frame">
+        <!-- Replace with: <img src="your-photo.jpg" alt="Dulaj Dawlagala"> -->
+        <div class="photo-empty">[Add photo:<br>dulaj-portrait.jpg]</div>
+      </div>
+      <p class="rail-summary">11+ years. Half spent keeping other people's systems from falling over, half spent building my own from a blank repo.</p>
+      <nav class="rail-nav" aria-label="Primary sections" style="margin-top:1.5rem;">
+        <a href="#about" aria-current="true">About &amp; Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">What I've Built</a>
+        <a href="#education">Education &amp; Research</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="colophon">
+      <em>Set in Fraunces &amp; Plex Mono.</em><br>
+      Colombo, Sri Lanka — [year]. No framework, no template — this page is handwritten HTML.
+    </div>
+  </aside>
+
+  <main class="stage">
+
+    <section class="hero-enter" aria-labelledby="hero-heading">
+      <div class="hero-kicker">Senior Full-Stack Software Engineer</div>
+      <h1 class="hero-title" id="hero-heading">I've spent 11 years learning what breaks, <em>so I build things that don't.</em></h1>
+      <p class="hero-lead">
+        I'm Dulaj Dawlagala. Most of my career has been a tug-of-war between two jobs: keeping someone else's production system from falling over, and designing a new one from nothing before it has the chance to. I've done both long enough to have opinions about which parts of "best practice" actually matter in production and which ones are just conference-talk decoration.
+      </p>
+      <div class="action-row">
+        <a href="#work" class="btn-solid">See what I've built</a>
+        <a href="#contact" class="btn-ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 class="section-heading" id="about-heading">How I actually work</h2>
+      <div class="about-copy">
+        <p>I own things end to end, not because it's a nice résumé line, but because handing off a half-finished architecture to whoever's on call next week is how systems rot. Architecture, backend, frontend, the database schema, the Docker setup, the pipeline that ships it — I'd rather be slower and own the whole thing than fast and own none of it.</p>
+        <p>If you put me on a legacy codebase, I will not suggest a rewrite in the first week. Most "this code is terrible, let's start over" instincts are really "I haven't understood this code yet" in disguise. I've shipped more value patching the ugly thing carefully than I ever have rewriting it beautifully and reintroducing three bugs the old code had already quietly fixed.</p>
+      </div>
+
+      <p class="domain-text" style="margin-top:1.5rem;">
+        The business domains stack up oddly if you list them flat, so here's the honest version:
+        <strong>finance and operations</strong> — payroll, POS, inventory, hire purchasing, hotel management, pawning and fintech, where the only thing that matters is the numbers reconciling at close of day;
+        and <strong>field and logistics</strong> — vehicle and fleet management, tender management, school systems, IoT-connected mobile apps, where the interesting problems are usually about unreliable networks and people entering data under time pressure, not the domain logic itself.
+      </p>
+
+      <div class="stack-ledger">
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Backend</span><span class="stack-tools">NestJS, Spring Boot, Node.js</span></div>
+          <span class="stack-note">Spring Boot when the system is transactional and I want the compiler catching my mistakes. NestJS when the team's also in TypeScript on the frontend and the extra ceremony isn't worth the context-switch.</span>
+        </div>
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Frontend</span><span class="stack-tools">React, Next.js, Tailwind CSS</span></div>
+          <span class="stack-note">I'm not a designer and I don't pretend to be — I build interfaces operations staff can use under pressure, not ones that win awards.</span>
+        </div>
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Data</span><span class="stack-tools">PostgreSQL, MySQL, MongoDB, MSSQL, Redis, OpenSearch</span></div>
+          <span class="stack-note">Postgres by default. Mongo only when the shape of the data genuinely doesn't want a schema — not because it's trendy.</span>
+        </div>
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Messaging</span><span class="stack-tools">Apache Kafka, MQTT, gRPC</span></div>
+          <span class="stack-note">Kafka is the right answer less often than people reach for it. When two services genuinely don't need to know about each other's uptime, it earns its complexity.</span>
+        </div>
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Cloud &amp; DevOps</span><span class="stack-tools">Azure, Docker, Kubernetes, Ansible</span></div>
+          <span class="stack-note">Azure DevOps, Jenkins, GitHub Actions, GitLab CI — I've run pipelines on all of them and have no religion about it.</span>
+        </div>
+        <div class="stack-row">
+          <div class="stack-head"><span class="stack-domain">Identity</span><span class="stack-tools">Keycloak, OAuth 2.0 / OIDC, JWT, RBAC</span></div>
+          <span class="stack-note">Rolling your own auth is a rite of passage everyone should go through once, and then never do again professionally.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-heading">
+      <h2 class="section-heading" id="exp-heading">Where I've worked</h2>
+      <div class="timeline">
+        <article class="t-item">
+          <div class="t-span">Apr 2025 — Present</div>
+          <div>
+            <h3 class="t-role">Freelance Full-Stack &amp; DevOps Engineer</h3>
+            <p class="t-context">Independent / Remote</p>
+            <ul class="t-desc">
+              <li>Taking SaaS products from a blank repo to running infrastructure — architecture, backend, frontend, the DB schema, containers, and the deploy pipeline — without a team to hand the boring parts to.</li>
+              <li>Reaching for Kafka, gRPC, Redis and centralized identity only where the service boundaries actually need them — see below.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="t-item">
+          <div class="t-span">2024 — Apr 2025</div>
+          <div>
+            <h3 class="t-role">Software Engineer (Full Stack)</h3>
+            <p class="t-context">Pears Scandinavia</p>
+            <ul class="t-desc">
+              <li>Built business-facing applications in Node.js, TypeScript, Next.js and React, and the REST APIs behind them.</li>
+              <li>Ran deploys through Azure DevOps, Jenkins and Bitbucket — [add a specific pipeline win or incident here if you have one].</li>
+            </ul>
+          </div>
+        </article>
+        <article class="t-item">
+          <div class="t-span">2020 — 2024</div>
+          <div>
+            <h3 class="t-role">Software Engineer (Full Stack)</h3>
+            <p class="t-context">Soft-Master Technologies (Pvt) Ltd</p>
+            <ul class="t-desc">
+              <li>Maintained and extended CodeIgniter and Laravel applications already in daily business use — see the legacy note below.</li>
+              <li>Moved deploys off manual server copying and onto Docker and GitLab CI, which [cut deploy time from X to Y — fill in if you remember the before/after].</li>
+            </ul>
+          </div>
+        </article>
+        <article class="t-item">
+          <div class="t-span">2017 — 2020</div>
+          <div>
+            <h3 class="t-role">Software Developer</h3>
+            <p class="t-context">Soft-Master Technologies (Pvt) Ltd</p>
+            <ul class="t-desc">
+              <li>Built PHP, JavaScript and VB.NET applications across Linux and Windows — the kind of cross-platform work where half the bugs are actually OS path or encoding issues.</li>
+              <li>Spent real time in MySQL EXPLAIN plans fixing slow reports instead of just adding more RAM to the server.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="t-item">
+          <div class="t-span">2015 — 2017</div>
+          <div>
+            <h3 class="t-role">Implementation Engineer</h3>
+            <p class="t-context">Soft-Master Technologies (Pvt) Ltd</p>
+            <ul class="t-desc">
+              <li>Was the person on-site when a deployment went wrong — which taught me more about writing deployable software than any course did.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-heading">
+      <h2 class="section-heading" id="work-heading">What I've built</h2>
+
+      <div class="deep-dive">
+        <div class="deep-head">
+          <h3 class="deep-title">Smart Vehicle Rental &amp; Fleet Marketplace</h3>
+          <span class="deep-stack">Java · Spring Boot · Kafka · PostgreSQL · Next.js</span>
+        </div>
+        <div class="deep-copy">
+          <p>This is the project I'd point to first. It's a multi-tenant marketplace for vehicle rental and fleet management, built on eight Spring Boot microservices — fleet, booking, pricing, payments, notifications, and a few more that only exist because the "a few more" always show up once real customers start using the thing.</p>
+          <p>The honest reason Kafka is in this stack: booking and fleet-availability can't be the same transaction without coupling two teams' deploy schedules together forever. A vehicle gets reserved, an event goes out, fleet state updates asynchronously, and if the fleet service is down for five minutes, bookings don't go down with it — they just catch up once it's back. <strong>That resilience is the actual point</strong>, not "microservices are modern."</p>
+          <p>Where it got genuinely hard was double-booking under concurrent requests near the edge of availability — two renters hitting "confirm" on the last vehicle in the same few hundred milliseconds. [Describe your actual locking/idempotency-key solution here, and the real concurrency numbers it needed to handle.]</p>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 680 260" role="img" aria-label="Architecture diagram: booking service publishes events to a Kafka bus consumed by fleet and notification services; payments connects via gRPC">
+            <style>
+              .dg-box{fill:var(--bg); stroke:var(--line-strong); stroke-width:1;}
+              .dg-accentbox{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.2;}
+              .dg-label{font-family:'JetBrains Mono',monospace; font-size:11px; fill:var(--ink);}
+              .dg-sub{font-family:'JetBrains Mono',monospace; font-size:9.5px; fill:var(--muted);}
+              .dg-line{stroke:var(--line-strong); stroke-width:1.2; fill:none;}
+              .dg-dash{stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 3;}
+            </style>
+            <rect x="24" y="30" width="130" height="50" class="dg-box"/>
+            <text x="89" y="51" text-anchor="middle" class="dg-label">Booking</text>
+            <text x="89" y="65" text-anchor="middle" class="dg-sub">service</text>
+
+            <rect x="24" y="170" width="130" height="50" class="dg-box"/>
+            <text x="89" y="191" text-anchor="middle" class="dg-label">Payments</text>
+            <text x="89" y="205" text-anchor="middle" class="dg-sub">service</text>
+
+            <line x1="154" y1="60" x2="154" y2="190" class="dg-dash"/>
+            <line x1="154" y1="125" x2="190" y2="125" class="dg-dash"/>
+            <text x="200" y="118" class="dg-sub">gRPC (sync)</text>
+
+            <rect x="280" y="105" width="150" height="44" class="dg-accentbox"/>
+            <text x="355" y="123" text-anchor="middle" class="dg-label">Kafka</text>
+            <text x="355" y="137" text-anchor="middle" class="dg-sub">booking.events</text>
+
+            <path d="M154 55 C 220 55, 220 110, 280 120" class="dg-line"/>
+
+            <rect x="486" y="30" width="150" height="50" class="dg-box"/>
+            <text x="561" y="51" text-anchor="middle" class="dg-label">Fleet</text>
+            <text x="561" y="65" text-anchor="middle" class="dg-sub">service + Postgres</text>
+            <path d="M430 118 C 470 100, 480 80, 486 60" class="dg-line"/>
+
+            <rect x="486" y="150" width="150" height="50" class="dg-box"/>
+            <text x="561" y="171" text-anchor="middle" class="dg-label">Notifications</text>
+            <text x="561" y="185" text-anchor="middle" class="dg-sub">SendGrid / SMS</text>
+            <path d="M430 135 C 470 150, 480 165, 486 175" class="dg-line"/>
+
+            <text x="24" y="245" class="dg-sub">Fleet and notifications consume independently — a slow or failing consumer never blocks a booking.</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">Simplified — omits the pricing and audit services for clarity.</p>
+      </div>
+
+      <div class="also-shipped">
+        <div class="also-label">Also shipped, same freelance stretch</div>
+        <div class="mini-row">
+          <div><div class="mini-title">Beauty Salon Management &amp; Booking SaaS</div>
+          <p class="mini-desc">Six-service NestJS/gRPC platform in an Nx monorepo for multi-tenant salons — operations plus online booking, Next.js front end, Jest coverage on the parts that touch money.</p></div>
+          <span class="mini-stack">NestJS · gRPC · Prisma</span>
+        </div>
+        <div class="mini-row">
+          <div><div class="mini-title">Workforce Skill Management &amp; Recruitment SaaS</div>
+          <p class="mini-desc">Kotlin/Spring Boot platform with OpenSearch full-text search and Keycloak-backed OAuth 2.0 / OIDC — secrets managed through Infisical rather than env files on a server somewhere.</p></div>
+          <span class="mini-stack">Kotlin · OpenSearch</span>
+        </div>
+      </div>
+
+      <div class="deep-dive legacy-note" style="margin-top:3rem;">
+        <div class="deep-head">
+          <h3 class="deep-title" style="font-size:1.35rem;">On the legacy side: Soft-Master Technologies</h3>
+          <span class="deep-stack">PHP · CodeIgniter · Laravel · MySQL</span>
+        </div>
+        <div class="deep-copy">
+          <p>Four years maintaining applications that were already in daily business use when I touched them — nobody was going to let me rewrite a payroll or hire-purchase system "properly" while it was processing real transactions. The actual skill here isn't writing new code, it's figuring out what the old code assumes before you change anything near it.</p>
+          <p>My default move on a change I wasn't fully sure about: shadow-write the new logic's output alongside the old logic's output for a period, compare, and only cut over once they agreed. Slower than just shipping the fix, but it's the difference between finding a discrepancy in a log file and finding it in a customer's statement.</p>
+        </div>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 680 150" role="img" aria-label="Reconciliation flow: legacy write path shadow-logged, compared nightly, and reconciled before cutover">
+            <style>
+              .dg-box2{fill:var(--bg); stroke:var(--line-strong); stroke-width:1;}
+              .dg-label2{font-family:'JetBrains Mono',monospace; font-size:11px; fill:var(--ink);}
+              .dg-sub2{font-family:'JetBrains Mono',monospace; font-size:9.5px; fill:var(--muted);}
+              .dg-line2{stroke:var(--line-strong); stroke-width:1.2; fill:none; marker-end:url(#arrow2);}
+            </style>
+            <defs>
+              <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" style="fill:var(--line-strong);"/>
+              </marker>
+            </defs>
+            <rect x="10" y="50" width="140" height="50" class="dg-box2"/>
+            <text x="80" y="72" text-anchor="middle" class="dg-label2">Legacy write</text>
+            <text x="80" y="86" text-anchor="middle" class="dg-sub2">CodeIgniter / Laravel</text>
+
+            <line x1="150" y1="75" x2="195" y2="75" class="dg-line2"/>
+
+            <rect x="200" y="50" width="140" height="50" class="dg-box2"/>
+            <text x="270" y="72" text-anchor="middle" class="dg-label2">Shadow log</text>
+            <text x="270" y="86" text-anchor="middle" class="dg-sub2">new logic, no effect</text>
+
+            <line x1="340" y1="75" x2="385" y2="75" class="dg-line2"/>
+
+            <rect x="390" y="50" width="140" height="50" class="dg-box2"/>
+            <text x="460" y="72" text-anchor="middle" class="dg-label2">Nightly diff</text>
+            <text x="460" y="86" text-anchor="middle" class="dg-sub2">[branch / row count]</text>
+
+            <line x1="530" y1="75" x2="575" y2="75" class="dg-line2"/>
+
+            <rect x="580" y="50" width="90" height="50" class="dg-box2"/>
+            <text x="625" y="72" text-anchor="middle" class="dg-label2">Cutover</text>
+            <text x="625" y="86" text-anchor="middle" class="dg-sub2">only if clean</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-heading">
+      <h2 class="section-heading" id="edu-heading">Education &amp; research</h2>
+      <div class="edu-list">
+        <div class="edu-row"><span class="edu-span">2023 — 2025</span><div><p class="edu-name">MSc in IT — Enterprise Application Development</p><p class="edu-inst">SLIIT</p></div></div>
+        <div class="edu-row"><span class="edu-span">2015 — 2019</span><div><p class="edu-name">Certificate, Diploma &amp; PGD</p><p class="edu-inst">BCS — The Chartered Institute for IT</p></div></div>
+        <div class="edu-row"><span class="edu-span">2014 — 2016</span><div><p class="edu-name">Higher Diploma in Computer Science (Programming)</p><p class="edu-inst">Infortec International — Asia Campus</p></div></div>
+      </div>
+      <div class="pub-box">
+        <p class="pub-title">Comprehensive IoT Solution for Improved Remote Monitoring and Safety in Outdoor Settings</p>
+        <p class="pub-meta">De Silva, D., &amp; Dawlagala, D. (2025) — ICICT 2025, Lecture Notes in Networks and Systems, vol. 1412, pp. 357–367, Springer. <a href="https://doi.org/10.1007/978-981-96-6429-0_30" style="color:var(--accent);">DOI</a></p>
+        <p class="pub-summary">An outdoor safety system for campers and hikers using LoRa, GPS and ESP32 — an internet-independent mesh network for geofencing and location alerts. [Add repo link here if the code is public.]</p>
+      </div>
+    </section>
+
+    <section id="certifications" aria-labelledby="cert-heading">
+      <h2 class="section-heading" id="cert-heading">Certifications</h2>
+      <p class="domain-text" style="margin-bottom:1.5rem;">Foundational coursework from early in my career that I've kept verified rather than let lapse. <a href="https://www.credly.com/users/dulaj-dawlagala" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">All badges on Credly</a>.</p>
+      <div class="edu-list">
+        <div class="edu-row"><span class="edu-span">Feb 2021</span><div><p class="edu-name">Cyber Threat Management</p><p class="edu-inst">IBM</p></div></div>
+        <div class="edu-row"><span class="edu-span">Feb 2021</span><div><p class="edu-name">Data Science Foundations — Level 1</p><p class="edu-inst">IBM</p></div></div>
+        <div class="edu-row"><span class="edu-span">Feb 2021</span><div><p class="edu-name">Data Science Methodologies</p><p class="edu-inst">IBM</p></div></div>
+        <div class="edu-row"><span class="edu-span">Feb 2021</span><div><p class="edu-name">Data Science Tools</p><p class="edu-inst">IBM</p></div></div>
+        <div class="edu-row"><span class="edu-span">Feb 2021</span><div><p class="edu-name">Introduction to Cybersecurity</p><p class="edu-inst">Cisco</p></div></div>
+        <div class="edu-row"><span class="edu-span">Dec 2020</span><div><p class="edu-name">Introduction to IoT</p><p class="edu-inst">Cisco</p></div></div>
+        <div class="edu-row"><span class="edu-span">Jun 2021</span><div><p class="edu-name">IT Academy: Network Virtualization Concepts</p><p class="edu-inst">Broadcom (VMware)</p></div></div>
+        <div class="edu-row"><span class="edu-span">Jun 2021</span><div><p class="edu-name">IT Academy: Software-Defined Storage Concepts</p><p class="edu-inst">Broadcom (VMware)</p></div></div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 class="section-heading" id="contact-heading">Direct contact</h2>
+      <div class="contact-box">
+        <div>
+          <p class="contact-lead">Open to senior full-stack and architecture roles, and selective freelance SaaS work. If you're reaching out, tell me what's actually breaking or what you're trying to build — it gets a faster, better answer than a generic "are you open to opportunities."</p>
+          <p class="signature-line">— Dulaj<br><span style="font-family:var(--font-mono); font-style:normal; font-size:.7rem;">[replace with a scanned signature image if you want one]</span></p>
+        </div>
+        <div class="channel-list">
+          <div class="channel-item"><div><div class="channel-label">Email</div><a href="mailto:dulajdawlagala@gmail.com" class="channel-value" id="email-text">dulajdawlagala@gmail.com</a></div><button type="button" class="copy-btn" id="copy-email">Copy</button></div>
+          <div class="channel-item"><div><div class="channel-label">LinkedIn</div><a href="https://linkedin.com/in/dulaj-dawlagala" target="_blank" rel="noopener noreferrer" class="channel-value">linkedin.com/in/dulaj-dawlagala</a></div></div>
+          <div class="channel-item"><div><div class="channel-label">Location</div><span class="channel-value">Sri Lanka · Open to Remote</span></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll("[data-theme-toggle]");
+  function setTheme(t){ root.setAttribute("data-theme", t); try{localStorage.setItem("theme",t);}catch(_){}
+    toggles.forEach(b=>b.textContent = t==="dark" ? "Light" : "Dark"); }
+  const saved = (()=>{ try{return localStorage.getItem("theme");}catch(_){return null;} })();
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(saved || (prefersDark ? "dark" : "light"));
+  toggles.forEach(b=>b.addEventListener("click", ()=> setTheme(root.getAttribute("data-theme")==="dark" ? "light" : "dark")));
+
+  const copyBtn = document.getElementById("copy-email");
+  const emailEl = document.getElementById("email-text");
+  if(copyBtn && emailEl){
+    copyBtn.addEventListener("click", async ()=>{
+      const addr = emailEl.textContent.trim();
+      try{ await navigator.clipboard.writeText(addr); copyBtn.textContent="Copied"; setTimeout(()=>copyBtn.textContent="Copy",1600); }
+      catch(_){ copyBtn.textContent="Select"; }
+    });
+  }
+
+  const navLinks = Array.from(document.querySelectorAll(".rail-nav a"));
+  const sections = navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if("IntersectionObserver" in window && sections.length){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = "#"+entry.target.id;
+          navLinks.forEach(l=>l.setAttribute("aria-current", l.getAttribute("href")===id ? "true":"false"));
+        }
+      });
+    }, {rootMargin:"-25% 0px -60% 0px"});
+    sections.forEach(s=>obs.observe(s));
+  }
+})();
+</script>
+</body>
+</html>
